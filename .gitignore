@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# macOS / редакторы
+.DS_Store
+.vscode/
+.idea/
+*.tmp
+
+# Личные рабочие заметки и инструкции для ИИ-агентов — не для репозитория
+AGENTS.md
+CLAUDE.md
+PLAN.md
+New_chat_prompt.md
+project_state.md
+.claude/
+
+# Материалы проектов: документы, сканы, скриншоты
+# (пользовательские проекты хранятся вне репозитория — ~/ApjProjects)
+projects/
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.heic
+
+# Тестовые PDF генерируются автоматически (tests/conftest.py)
+tests/fixtures/*.pdf

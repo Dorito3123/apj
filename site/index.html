@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATELIER</title>
+<meta name="description" content="ИИ-консультант, который погружается в материалы вашего проекта: обсуждает идеи, объясняет решения, рисует наброски и визуализации.">
+<meta name="theme-color" content="#183440">
+<link rel="preload" href="img/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/site.js"></script>
+</head>
+<body>
+
+<!-- Общие рисунки: план первого этажа (единицы — сантиметры) и значки -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="plan" viewBox="-330 -340 2570 2000">
+    <g class="pl-walls">
+    <rect class="pl-wall" x="0" y="0" width="110" height="40"/>
+    <rect class="pl-wall" x="230" y="0" width="530" height="40"/>
+    <rect class="pl-wall" x="860" y="0" width="560" height="40"/>
+    <rect class="pl-wall" x="1700" y="0" width="100" height="40"/>
+    <rect class="pl-wall" x="0" y="960" width="100" height="40"/>
+    <rect class="pl-wall" x="520" y="960" width="180" height="40"/>
+    <rect class="pl-wall" x="1220" y="960" width="100" height="40"/>
+    <rect class="pl-wall" x="1760" y="960" width="40" height="40"/>
+    <rect class="pl-wall" x="0" y="0" width="40" height="560"/>
+    <rect class="pl-wall" x="0" y="840" width="40" height="160"/>
+    <rect class="pl-wall" x="1760" y="0" width="40" height="100"/>
+    <rect class="pl-wall" x="1760" y="300" width="40" height="120"/>
+    <rect class="pl-wall" x="1760" y="960" width="40" height="40"/>
+    <rect class="pl-wall" x="40" y="373" width="200" height="14"/>
+    <rect class="pl-wall" x="320" y="373" width="180" height="14"/>
+    <rect class="pl-wall" x="580" y="373" width="120" height="14"/>
+    <rect class="pl-wall" x="1250" y="373" width="50" height="14"/>
+    <rect class="pl-wall" x="1380" y="373" width="380" height="14"/>
+    <rect class="pl-wall" x="353" y="40" width="14" height="340"/>
+    <rect class="pl-wall" x="653" y="40" width="14" height="380"/>
+    <rect class="pl-wall" x="653" y="510" width="14" height="450"/>
+    <rect class="pl-wall" x="1253" y="40" width="14" height="340"/>
+    </g>
+    <clipPath id="pl-stoneclip"><rect x="1240" y="520" width="60" height="320"/></clipPath>
+    <g class="pl-stonewall">
+    <rect class="pl-stone" x="1240" y="520" width="60" height="320"/>
+    <g clip-path="url(#pl-stoneclip)">
+    <line class="pl-hatch" x1="1240" y1="520" x2="1300" y2="460"/>
+    <line class="pl-hatch" x1="1240" y1="542" x2="1300" y2="482"/>
+    <line class="pl-hatch" x1="1240" y1="564" x2="1300" y2="504"/>
+    <line class="pl-hatch" x1="1240" y1="586" x2="1300" y2="526"/>
+    <line class="pl-hatch" x1="1240" y1="608" x2="1300" y2="548"/>
+    <line class="pl-hatch" x1="1240" y1="630" x2="1300" y2="570"/>
+    <line class="pl-hatch" x1="1240" y1="652" x2="1300" y2="592"/>
+    <line class="pl-hatch" x1="1240" y1="674" x2="1300" y2="614"/>
+    <line class="pl-hatch" x1="1240" y1="696" x2="1300" y2="636"/>
+    <line class="pl-hatch" x1="1240" y1="718" x2="1300" y2="658"/>
+    <line class="pl-hatch" x1="1240" y1="740" x2="1300" y2="680"/>
+    <line class="pl-hatch" x1="1240" y1="762" x2="1300" y2="702"/>
+    <line class="pl-hatch" x1="1240" y1="784" x2="1300" y2="724"/>
+    <line class="pl-hatch" x1="1240" y1="806" x2="1300" y2="746"/>
+    <line class="pl-hatch" x1="1240" y1="828" x2="1300" y2="768"/>
+    <line class="pl-hatch" x1="1240" y1="850" x2="1300" y2="790"/>
+    <line class="pl-hatch" x1="1240" y1="872" x2="1300" y2="812"/>
+    <line class="pl-hatch" x1="1240" y1="894" x2="1300" y2="834"/>
+    <line class="pl-hatch" x1="1240" y1="916" x2="1300" y2="856"/>
+    <line class="pl-hatch" x1="1240" y1="938" x2="1300" y2="878"/>
+    </g>
+    <rect class="pl-furn" x="1300" y="620" width="14" height="120"/>
+    </g>
+    <g class="pl-windows">
+    <line class="pl-glass" x1="110" y1="0" x2="230" y2="0"/>
+    <line class="pl-glass" x1="110" y1="20" x2="230" y2="20"/>
+    <line class="pl-glass" x1="110" y1="40" x2="230" y2="40"/>
+    <line class="pl-glass" x1="1420" y1="0" x2="1700" y2="0"/>
+    <line class="pl-glass" x1="1420" y1="20" x2="1700" y2="20"/>
+    <line class="pl-glass" x1="1420" y1="40" x2="1700" y2="40"/>
+    <line class="pl-glass" x1="100" y1="960" x2="520" y2="960"/>
+    <line class="pl-glass" x1="100" y1="980" x2="520" y2="980"/>
+    <line class="pl-glass" x1="100" y1="1000" x2="520" y2="1000"/>
+    <line class="pl-glass" x1="700" y1="960" x2="1220" y2="960"/>
+    <line class="pl-glass" x1="700" y1="980" x2="1220" y2="980"/>
+    <line class="pl-glass" x1="700" y1="1000" x2="1220" y2="1000"/>
+    <line class="pl-glass" x1="1320" y1="960" x2="1760" y2="960"/>
+    <line class="pl-glass" x1="1320" y1="980" x2="1760" y2="980"/>
+    <line class="pl-glass" x1="1320" y1="1000" x2="1760" y2="1000"/>
+    <line class="pl-glass" x1="0" y1="560" x2="0" y2="840"/>
+    <line class="pl-glass" x1="20" y1="560" x2="20" y2="840"/>
+    <line class="pl-glass" x1="40" y1="560" x2="40" y2="840"/>
+    <line class="pl-glass" x1="1760" y1="100" x2="1760" y2="300"/>
+    <line class="pl-glass" x1="1780" y1="100" x2="1780" y2="300"/>
+    <line class="pl-glass" x1="1800" y1="100" x2="1800" y2="300"/>
+    <line class="pl-glass" x1="1760" y1="420" x2="1760" y2="960"/>
+    <line class="pl-glass" x1="1780" y1="420" x2="1780" y2="960"/>
+    <line class="pl-glass" x1="1800" y1="420" x2="1800" y2="960"/>
+    </g>
+    <g class="pl-doors">
+    <line class="pl-door" x1="760" y1="40" x2="760" y2="140"/>
+    <path class="pl-arc" d="M760 140A100 100 0 0 0 860 40"/>
+    <line class="pl-door" x1="240" y1="373" x2="240" y2="293"/>
+    <path class="pl-arc" d="M240 293A80 80 0 0 1 320 373"/>
+    <line class="pl-door" x1="580" y1="373" x2="580" y2="293"/>
+    <path class="pl-arc" d="M580 293A80 80 0 0 0 500 373"/>
+    <line class="pl-door" x1="1380" y1="373" x2="1380" y2="293"/>
+    <path class="pl-arc" d="M1380 293A80 80 0 0 0 1300 373"/>
+    <line class="pl-door" x1="653" y1="420" x2="563" y2="420"/>
+    <path class="pl-arc" d="M563 420A90 90 0 0 0 653 510"/>
+    </g>
+    <g class="pl-furniture">
+    <rect class="pl-furn" x="1340" y="560" width="240" height="90"/>
+    <line class="pl-furn" x1="1340" y1="578" x2="1580" y2="578"/>
+    <rect class="pl-furn" x="1490" y="650" width="90" height="110"/>
+    <circle class="pl-furn" cx="1450" cy="790" r="45"/>
+    <rect class="pl-rug" x="1330" y="610" width="290" height="280"/>
+    <rect class="pl-furn" x="674" y="560" width="60" height="380"/>
+    <circle class="pl-furn" cx="704" cy="660" r="16"/>
+    <rect class="pl-furn" x="689" y="785" width="30" height="30"/>
+    <rect class="pl-furn" x="689" y="835" width="30" height="30"/>
+    <rect class="pl-furn" x="840" y="520" width="220" height="90"/>
+    <rect class="pl-furn" x="860" y="740" width="220" height="90"/>
+    <rect class="pl-furn" x="867" y="702" width="36" height="32"/>
+    <rect class="pl-furn" x="867" y="836" width="36" height="32"/>
+    <rect class="pl-furn" x="927" y="702" width="36" height="32"/>
+    <rect class="pl-furn" x="927" y="836" width="36" height="32"/>
+    <rect class="pl-furn" x="987" y="702" width="36" height="32"/>
+    <rect class="pl-furn" x="987" y="836" width="36" height="32"/>
+    <rect class="pl-furn" x="54" y="560" width="200" height="180"/>
+    <rect class="pl-furn" x="64" y="575" width="40" height="70"/>
+    <rect class="pl-furn" x="64" y="655" width="40" height="70"/>
+    <line class="pl-furn" x1="140" y1="560" x2="140" y2="740"/>
+    <rect class="pl-furn" x="54" y="515" width="45" height="38"/>
+    <rect class="pl-furn" x="54" y="747" width="45" height="38"/>
+    <rect class="pl-furn" x="400" y="830" width="80" height="80"/>
+    <rect class="pl-furn" x="54" y="54" width="180" height="80"/>
+    <ellipse class="pl-furn" cx="294" cy="90" rx="20" ry="26"/>
+    <rect class="pl-furn" x="54" y="250" width="60" height="90"/>
+    <rect class="pl-furn" x="374" y="54" width="272" height="50"/>
+    <rect class="pl-furn" x="374" y="54" width="50" height="300"/>
+    <rect class="pl-furn" x="960" y="70" width="46" height="160"/>
+    <line class="pl-furn" x1="1140" y1="360" x2="1246" y2="360"/>
+    <line class="pl-furn" x1="1140" y1="334" x2="1246" y2="334"/>
+    <line class="pl-furn" x1="1140" y1="308" x2="1246" y2="308"/>
+    <line class="pl-furn" x1="1140" y1="282" x2="1246" y2="282"/>
+    <line class="pl-furn" x1="1140" y1="256" x2="1246" y2="256"/>
+    <line class="pl-furn" x1="1140" y1="230" x2="1246" y2="230"/>
+    <line class="pl-furn" x1="1140" y1="204" x2="1246" y2="204"/>
+    <line class="pl-furn" x1="1140" y1="178" x2="1246" y2="178"/>
+    <line class="pl-furn" x1="1140" y1="152" x2="1246" y2="152"/>
+    <line class="pl-furn" x1="1140" y1="126" x2="1246" y2="126"/>
+    <line class="pl-furn" x1="1140" y1="100" x2="1246" y2="100"/>
+    <line class="pl-furn" x1="1140" y1="74" x2="1246" y2="74"/>
+    <line class="pl-furn" x1="1140" y1="48" x2="1246" y2="48"/>
+    <rect class="pl-furn" x="1140" y="48" width="106" height="312"/>
+    <line class="pl-stair" x1="1193" y1="340" x2="1193" y2="80"/>
+    <path class="pl-stair" d="M1178 104L1193 76L1208 104"/>
+    <rect class="pl-furn" x="1470" y="54" width="200" height="70"/>
+    <circle class="pl-furn" cx="1570" cy="160" r="26"/>
+    </g>
+    <g class="pl-site">
+    <rect class="pl-deckline" x="700" y="1000" width="1100" height="240"/>
+    <line class="pl-deck" x1="720" y1="1004" x2="720" y2="1236"/>
+    <line class="pl-deck" x1="744" y1="1004" x2="744" y2="1236"/>
+    <line class="pl-deck" x1="768" y1="1004" x2="768" y2="1236"/>
+    <line class="pl-deck" x1="792" y1="1004" x2="792" y2="1236"/>
+    <line class="pl-deck" x1="816" y1="1004" x2="816" y2="1236"/>
+    <line class="pl-deck" x1="840" y1="1004" x2="840" y2="1236"/>
+    <line class="pl-deck" x1="864" y1="1004" x2="864" y2="1236"/>
+    <line class="pl-deck" x1="888" y1="1004" x2="888" y2="1236"/>
+    <line class="pl-deck" x1="912" y1="1004" x2="912" y2="1236"/>
+    <line class="pl-deck" x1="936" y1="1004" x2="936" y2="1236"/>
+    <line class="pl-deck" x1="960" y1="1004" x2="960" y2="1236"/>
+    <line class="pl-deck" x1="984" y1="1004" x2="984" y2="1236"/>
+    <line class="pl-deck" x1="1008" y1="1004" x2="1008" y2="1236"/>
+    <line class="pl-deck" x1="1032" y1="1004" x2="1032" y2="1236"/>
+    <line class="pl-deck" x1="1056" y1="1004" x2="1056" y2="1236"/>
+    <line class="pl-deck" x1="1080" y1="1004" x2="1080" y2="1236"/>
+    <line class="pl-deck" x1="1104" y1="1004" x2="1104" y2="1236"/>
+    <line class="pl-deck" x1="1128" y1="1004" x2="1128" y2="1236"/>
+    <line class="pl-deck" x1="1152" y1="1004" x2="1152" y2="1236"/>
+    <line class="pl-deck" x1="1176" y1="1004" x2="1176" y2="1236"/>
+    <line class="pl-deck" x1="1200" y1="1004" x2="1200" y2="1236"/>
+    <line class="pl-deck" x1="1224" y1="1004" x2="1224" y2="1236"/>
+    <line class="pl-deck" x1="1248" y1="1004" x2="1248" y2="1236"/>
+    <line class="pl-deck" x1="1272" y1="1004" x2="1272" y2="1236"/>
+    <line class="pl-deck" x1="1296" y1="1004" x2="1296" y2="1236"/>
+    <line class="pl-deck" x1="1320" y1="1004" x2="1320" y2="1236"/>
+    <line class="pl-deck" x1="1344" y1="1004" x2="1344" y2="1236"/>
+    <line class="pl-deck" x1="1368" y1="1004" x2="1368" y2="1236"/>
+    <line class="pl-deck" x1="1392" y1="1004" x2="1392" y2="1236"/>
+    <line class="pl-deck" x1="1416" y1="1004" x2="1416" y2="1236"/>
+    <line class="pl-deck" x1="1440" y1="1004" x2="1440" y2="1236"/>
+    <line class="pl-deck" x1="1464" y1="1004" x2="1464" y2="1236"/>
+    <line class="pl-deck" x1="1488" y1="1004" x2="1488" y2="1236"/>
+    <line class="pl-deck" x1="1512" y1="1004" x2="1512" y2="1236"/>
+    <line class="pl-deck" x1="1536" y1="1004" x2="1536" y2="1236"/>
+    <line class="pl-deck" x1="1560" y1="1004" x2="1560" y2="1236"/>
+    <line class="pl-deck" x1="1584" y1="1004" x2="1584" y2="1236"/>
+    <line class="pl-deck" x1="1608" y1="1004" x2="1608" y2="1236"/>
+    <line class="pl-deck" x1="1632" y1="1004" x2="1632" y2="1236"/>
+    <line class="pl-deck" x1="1656" y1="1004" x2="1656" y2="1236"/>
+    <line class="pl-deck" x1="1680" y1="1004" x2="1680" y2="1236"/>
+    <line class="pl-deck" x1="1704" y1="1004" x2="1704" y2="1236"/>
+    <line class="pl-deck" x1="1728" y1="1004" x2="1728" y2="1236"/>
+    <line class="pl-deck" x1="1752" y1="1004" x2="1752" y2="1236"/>
+    <line class="pl-deck" x1="1776" y1="1004" x2="1776" y2="1236"/>
+    <line class="pl-furn" x1="1120" y1="1240" x2="1340" y2="1240"/>
+    <line class="pl-furn" x1="1108" y1="1272" x2="1352" y2="1272"/>
+    <line class="pl-furn" x1="1096" y1="1304" x2="1364" y2="1304"/>
+    <path class="pl-water" d="M-160 1380Q-145 1371 -130 1380 T-100 1380Q-85 1371 -70 1380 T-40 1380Q-25 1371 -10 1380 T20 1380Q35 1371 50 1380 T80 1380Q95 1371 110 1380 T140 1380Q155 1371 170 1380 T200 1380Q215 1371 230 1380 T260 1380Q275 1371 290 1380 T320 1380Q335 1371 350 1380 T380 1380Q395 1371 410 1380 T440 1380Q455 1371 470 1380 T500 1380Q515 1371 530 1380 T560 1380Q575 1371 590 1380 T620 1380Q635 1371 650 1380 T680 1380Q695 1371 710 1380 T740 1380Q755 1371 770 1380 T800 1380Q815 1371 830 1380 T860 1380Q875 1371 890 1380 T920 1380Q935 1371 950 1380 T980 1380Q995 1371 1010 1380 T1040 1380Q1055 1371 1070 1380 T1100 1380Q1115 1371 1130 1380 T1160 1380Q1175 1371 1190 1380 T1220 1380Q1235 1371 1250 1380 T1280 1380Q1295 1371 1310 1380 T1340 1380Q1355 1371 1370 1380 T1400 1380Q1415 1371 1430 1380 T1460 1380Q1475 1371 1490 1380 T1520 1380Q1535 1371 1550 1380 T1580 1380Q1595 1371 1610 1380 T1640 1380Q1655 1371 1670 1380 T1700 1380Q1715 1371 1730 1380 T1760 1380Q1775 1371 1790 1380 T1820 1380Q1835 1371 1850 1380 T1880 1380Q1895 1371 1910 1380 T1940 1380Q1955 1371 1970 1380 T2000 1380Q2015 1371 2030 1380 T2060 1380Q2075 1371 2090 1380 T2120 1380"/>
+    <path class="pl-water" d="M-160 1420Q-145 1413 -130 1420 T-100 1420Q-85 1413 -70 1420 T-40 1420Q-25 1413 -10 1420 T20 1420Q35 1413 50 1420 T80 1420Q95 1413 110 1420 T140 1420Q155 1413 170 1420 T200 1420Q215 1413 230 1420 T260 1420Q275 1413 290 1420 T320 1420Q335 1413 350 1420 T380 1420Q395 1413 410 1420 T440 1420Q455 1413 470 1420 T500 1420Q515 1413 530 1420 T560 1420Q575 1413 590 1420 T620 1420Q635 1413 650 1420 T680 1420Q695 1413 710 1420 T740 1420Q755 1413 770 1420 T800 1420Q815 1413 830 1420 T860 1420Q875 1413 890 1420 T920 1420Q935 1413 950 1420 T980 1420Q995 1413 1010 1420 T1040 1420Q1055 1413 1070 1420 T1100 1420Q1115 1413 1130 1420 T1160 1420Q1175 1413 1190 1420 T1220 1420Q1235 1413 1250 1420 T1280 1420Q1295 1413 1310 1420 T1340 1420Q1355 1413 1370 1420 T1400 1420Q1415 1413 1430 1420 T1460 1420Q1475 1413 1490 1420 T1520 1420Q1535 1413 1550 1420 T1580 1420Q1595 1413 1610 1420 T1640 1420Q1655 1413 1670 1420 T1700 1420Q1715 1413 1730 1420 T1760 1420Q1775 1413 1790 1420 T1820 1420Q1835 1413 1850 1420 T1880 1420Q1895 1413 1910 1420 T1940 1420Q1955 1413 1970 1420 T2000 1420Q2015 1413 2030 1420 T2060 1420Q2075 1413 2090 1420 T2120 1420"/>
+    <path class="pl-water" d="M-160 1466Q-145 1457 -130 1466 T-100 1466Q-85 1457 -70 1466 T-40 1466Q-25 1457 -10 1466 T20 1466Q35 1457 50 1466 T80 1466Q95 1457 110 1466 T140 1466Q155 1457 170 1466 T200 1466Q215 1457 230 1466 T260 1466Q275 1457 290 1466 T320 1466Q335 1457 350 1466 T380 1466Q395 1457 410 1466 T440 1466Q455 1457 470 1466 T500 1466Q515 1457 530 1466 T560 1466Q575 1457 590 1466 T620 1466Q635 1457 650 1466 T680 1466Q695 1457 710 1466 T740 1466Q755 1457 770 1466 T800 1466Q815 1457 830 1466 T860 1466Q875 1457 890 1466 T920 1466Q935 1457 950 1466 T980 1466Q995 1457 1010 1466 T1040 1466Q1055 1457 1070 1466 T1100 1466Q1115 1457 1130 1466 T1160 1466Q1175 1457 1190 1466 T1220 1466Q1235 1457 1250 1466 T1280 1466Q1295 1457 1310 1466 T1340 1466Q1355 1457 1370 1466 T1400 1466Q1415 1457 1430 1466 T1460 1466Q1475 1457 1490 1466 T1520 1466Q1535 1457 1550 1466 T1580 1466Q1595 1457 1610 1466 T1640 1466Q1655 1457 1670 1466 T1700 1466Q1715 1457 1730 1466 T1760 1466Q1775 1457 1790 1466 T1820 1466Q1835 1457 1850 1466 T1880 1466Q1895 1457 1910 1466 T1940 1466Q1955 1457 1970 1466 T2000 1466Q2015 1457 2030 1466 T2060 1466Q2075 1457 2090 1466 T2120 1466"/>
+    <path class="pl-water" d="M-160 1520Q-145 1513 -130 1520 T-100 1520Q-85 1513 -70 1520 T-40 1520Q-25 1513 -10 1520 T20 1520Q35 1513 50 1520 T80 1520Q95 1513 110 1520 T140 1520Q155 1513 170 1520 T200 1520Q215 1513 230 1520 T260 1520Q275 1513 290 1520 T320 1520Q335 1513 350 1520 T380 1520Q395 1513 410 1520 T440 1520Q455 1513 470 1520 T500 1520Q515 1513 530 1520 T560 1520Q575 1513 590 1520 T620 1520Q635 1513 650 1520 T680 1520Q695 1513 710 1520 T740 1520Q755 1513 770 1520 T800 1520Q815 1513 830 1520 T860 1520Q875 1513 890 1520 T920 1520Q935 1513 950 1520 T980 1520Q995 1513 1010 1520 T1040 1520Q1055 1513 1070 1520 T1100 1520Q1115 1513 1130 1520 T1160 1520Q1175 1513 1190 1520 T1220 1520Q1235 1513 1250 1520 T1280 1520Q1295 1513 1310 1520 T1340 1520Q1355 1513 1370 1520 T1400 1520Q1415 1513 1430 1520 T1460 1520Q1475 1513 1490 1520 T1520 1520Q1535 1513 1550 1520 T1580 1520Q1595 1513 1610 1520 T1640 1520Q1655 1513 1670 1520 T1700 1520Q1715 1513 1730 1520 T1760 1520Q1775 1513 1790 1520 T1820 1520Q1835 1513 1850 1520 T1880 1520Q1895 1513 1910 1520 T1940 1520Q1955 1513 1970 1520 T2000 1520Q2015 1513 2030 1520 T2060 1520Q2075 1513 2090 1520 T2120 1520"/>
+    <text class="pl-water-label" x="560" y="1460" text-anchor="middle">Озеро</text>
+    </g>
+    <g class="pl-labels">
+    <text class="pl-label" x="330" y="470" text-anchor="middle">Спальня</text>
+    <text class="pl-area" x="330" y="508" text-anchor="middle">35,1 м²</text>
+    <text class="pl-label" x="185" y="190" text-anchor="middle">Санузел</text>
+    <text class="pl-area" x="185" y="228" text-anchor="middle">10,4 м²</text>
+    <text class="pl-label" x="510" y="190" text-anchor="middle">Гардероб</text>
+    <text class="pl-area" x="510" y="228" text-anchor="middle">9,5 м²</text>
+    <text class="pl-label" x="820" y="300" text-anchor="middle">Прихожая</text>
+    <text class="pl-area" x="820" y="338" text-anchor="middle">11,5 м²</text>
+    <text class="pl-label" x="1530" y="260" text-anchor="middle">Кабинет</text>
+    <text class="pl-area" x="1530" y="298" text-anchor="middle">16,4 м²</text>
+    <text class="pl-label" x="960" y="460" text-anchor="middle">Кухня-столовая</text>
+    <text class="pl-area" x="960" y="498" text-anchor="middle">33,4 м²</text>
+    <text class="pl-label" x="1530" y="460" text-anchor="middle">Гостиная</text>
+    <text class="pl-area" x="1530" y="498" text-anchor="middle">28,2 м²</text>
+    <text class="pl-label" x="1430" y="1130" text-anchor="middle">Терраса</text>
+    </g>
+    <g class="pl-dims">
+    <line class="pl-dim" x1="-30" y1="-100" x2="1830" y2="-100"/>
+    <line class="pl-ext" x1="0" y1="-14" x2="0" y2="-124"/>
+    <line class="pl-tick" x1="-12" y1="-88" x2="12" y2="-112"/>
+    <line class="pl-ext" x1="660" y1="-14" x2="660" y2="-124"/>
+    <line class="pl-tick" x1="648" y1="-88" x2="672" y2="-112"/>
+    <line class="pl-ext" x1="1260" y1="-14" x2="1260" y2="-124"/>
+    <line class="pl-tick" x1="1248" y1="-88" x2="1272" y2="-112"/>
+    <line class="pl-ext" x1="1800" y1="-14" x2="1800" y2="-124"/>
+    <line class="pl-tick" x1="1788" y1="-88" x2="1812" y2="-112"/>
+    <text class="pl-dimtext" x="330" y="-114" text-anchor="middle">6600</text>
+    <text class="pl-dimtext" x="960" y="-114" text-anchor="middle">6000</text>
+    <text class="pl-dimtext" x="1530" y="-114" text-anchor="middle">5400</text>
+    <line class="pl-dim" x1="-30" y1="-180" x2="1830" y2="-180"/>
+    <line class="pl-ext" x1="0" y1="-110" x2="0" y2="-204"/>
+    <line class="pl-tick" x1="-12" y1="-168" x2="12" y2="-192"/>
+    <line class="pl-ext" x1="1800" y1="-110" x2="1800" y2="-204"/>
+    <line class="pl-tick" x1="1788" y1="-168" x2="1812" y2="-192"/>
+    <text class="pl-dimtext" x="900" y="-194" text-anchor="middle">18000</text>
+    <line class="pl-dim" x1="-100" y1="-30" x2="-100" y2="1030"/>
+    <line class="pl-ext" x1="-14" y1="0" x2="-124" y2="0"/>
+    <line class="pl-tick" x1="-112" y1="12" x2="-88" y2="-12"/>
+    <line class="pl-ext" x1="-14" y1="380" x2="-124" y2="380"/>
+    <line class="pl-tick" x1="-112" y1="392" x2="-88" y2="368"/>
+    <line class="pl-ext" x1="-14" y1="1000" x2="-124" y2="1000"/>
+    <line class="pl-tick" x1="-112" y1="1012" x2="-88" y2="988"/>
+    <text class="pl-dimtext" x="-114" y="190" text-anchor="middle" transform="rotate(-90 -114 190)">3800</text>
+    <text class="pl-dimtext" x="-114" y="690" text-anchor="middle" transform="rotate(-90 -114 690)">6200</text>
+    <line class="pl-dim" x1="-180" y1="-30" x2="-180" y2="1030"/>
+    <line class="pl-ext" x1="-110" y1="0" x2="-204" y2="0"/>
+    <line class="pl-tick" x1="-192" y1="12" x2="-168" y2="-12"/>
+    <line class="pl-ext" x1="-110" y1="1000" x2="-204" y2="1000"/>
+    <line class="pl-tick" x1="-192" y1="1012" x2="-168" y2="988"/>
+    <text class="pl-dimtext" x="-194" y="500" text-anchor="middle" transform="rotate(-90 -194 500)">10000</text>
+    <line class="pl-ext" x1="0" y1="-196" x2="0" y2="-232"/>
+    <circle class="pl-axis" cx="0" cy="-268" r="34"/>
+    <text class="pl-axistext" x="0" y="-256" text-anchor="middle">1</text>
+    <line class="pl-ext" x1="660" y1="-196" x2="660" y2="-232"/>
+    <circle class="pl-axis" cx="660" cy="-268" r="34"/>
+    <text class="pl-axistext" x="660" y="-256" text-anchor="middle">2</text>
+    <line class="pl-ext" x1="1260" y1="-196" x2="1260" y2="-232"/>
+    <circle class="pl-axis" cx="1260" cy="-268" r="34"/>
+    <text class="pl-axistext" x="1260" y="-256" text-anchor="middle">3</text>
+    <line class="pl-ext" x1="1800" y1="-196" x2="1800" y2="-232"/>
+    <circle class="pl-axis" cx="1800" cy="-268" r="34"/>
+    <text class="pl-axistext" x="1800" y="-256" text-anchor="middle">4</text>
+    <line class="pl-ext" x1="-196" y1="1000" x2="-232" y2="1000"/>
+    <circle class="pl-axis" cx="-268" cy="1000" r="34"/>
+    <text class="pl-axistext" x="-268" y="1012" text-anchor="middle">А</text>
+    <line class="pl-ext" x1="-196" y1="380" x2="-232" y2="380"/>
+    <circle class="pl-axis" cx="-268" cy="380" r="34"/>
+    <text class="pl-axistext" x="-268" y="392" text-anchor="middle">Б</text>
+    <line class="pl-ext" x1="-196" y1="0" x2="-232" y2="0"/>
+    <circle class="pl-axis" cx="-268" cy="0" r="34"/>
+    <text class="pl-axistext" x="-268" y="12" text-anchor="middle">В</text>
+    <g class="pl-north"><circle class="pl-axis" cx="2120" cy="-250" r="46"/><path class="pl-northarrow" d="M2120 -292L2136 -232L2120 -244L2104 -232Z"/><text class="pl-axistext" x="2120" y="-170" text-anchor="middle">С</text></g>
+    </g>
+    <g class="pl-title">
+    <text class="pl-sheet" x="-260" y="1580" text-anchor="start">План первого этажа</text>
+    <text class="pl-sheetmeta" x="-260" y="1630" text-anchor="start">М 1:100 · отм. 0.000 · размеры в мм</text>
+    <rect class="pl-scalefill" x="1500" y="1560" width="100" height="16"/>
+    <rect class="pl-scaleempty" x="1600" y="1560" width="100" height="16"/>
+    <rect class="pl-scalefill" x="1700" y="1560" width="100" height="16"/>
+    <rect class="pl-scaleempty" x="1800" y="1560" width="100" height="16"/>
+    <rect class="pl-scalefill" x="1900" y="1560" width="100" height="16"/>
+    <text class="pl-sheetmeta" x="1500" y="1615" text-anchor="middle">0</text>
+    <text class="pl-sheetmeta" x="1600" y="1615" text-anchor="middle">1</text>
+    <text class="pl-sheetmeta" x="1700" y="1615" text-anchor="middle">2</text>
+    <text class="pl-sheetmeta" x="2000" y="1615" text-anchor="middle">5</text>
+    <text class="pl-sheetmeta" x="2030" y="1615" text-anchor="start">м</text>
+    </g>
+    </symbol>
+    <symbol id="i-mark" viewBox="0 0 32 32"><path d="M4 28V4h24" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4 28A24 24 0 0 1 28 4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2.2 2.2"/><path d="M4 28L28 4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-arrow-ne" viewBox="0 0 20 20"><path d="M6 14L14 6M7 6h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="M6 4.5v11l9-5.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 20 20"><path d="M6 4.5h2.6v11H6zM11.4 4.5H14v11h-2.6z" fill="currentColor"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 20 20"><path d="M4.5 10a5.5 5.5 0 1 0 1.7-4M4.5 3.5V7H8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 20 20"><path d="M5 2.5h7l3.5 3.5v11.5H5z M12 2.5V6h3.5" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="nav" data-tone="clear">
+  <div class="nav__inner">
+    <a class="logo" href="#top" aria-label="ATELIER — в начало">
+      <svg class="logo__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="logo__word">ATELIER</span>
+    </a>
+    <nav class="nav__links" aria-label="Разделы">
+      <a href="#how">Как работает</a>
+      <a href="#features">Возможности</a>
+      <a href="#case">Пример проекта</a>
+    </nav>
+    <a class="btn btn--paper btn--sm nav__cta" href="#demo">Открыть демо<svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1. Обложка ============ -->
+<section class="hero" id="top" data-tone="clear">
+  <div class="hero__media">
+    <img class="hero__img" src="img/hero.webp" width="1536" height="1024" fetchpriority="high"
+         alt="Современный дом из камня и дерева с панорамными окнами на скалистом берегу озера, утренний туман над водой">
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <svg class="hero__leader" aria-hidden="true"><line/><circle r="4"/><circle class="pulse" r="4"/></svg>
+
+  <div class="hero__content wrap">
+    <p class="pill pill--glass hero__eyebrow">ИИ&#8209;консультант для вашего проекта</p>
+    <h1 class="hero__title"><span class="line"><span>У&nbsp;вашего проекта</span></span><span class="line"><span>появился <em>соавтор</em></span></span></h1>
+    <p class="hero__lead">Соберите чертежи, референсы и&nbsp;идеи в&nbsp;одном месте. Обсуждайте решения с&nbsp;ИИ, который опирается на&nbsp;материалы вашего проекта.</p>
+    <div class="hero__actions">
+      <a class="btn btn--paper" href="#demo">Посмотреть в&nbsp;действии<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link link--light" href="#how">Как это работает<svg class="icon" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+    </div>
+  </div>
+
+  <a class="hero-card" href="#demo" aria-label="Подсказка консультанта: предложить место для чтения у окна? Открыть демо">
+    <span class="hero-card__head">
+      <svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>
+      <span class="hero-card__file">План первого этажа.pdf</span>
+      <span class="hero-card__page">стр. 1</span>
+    </span>
+    <svg class="hero-card__plan plan plan--mini" viewBox="-60 -60 1920 1380" aria-hidden="true">
+      <use href="#plan" x="-330" y="-340" width="2570" height="2000"/>
+      <path class="rev-cloud" d="M1620 480A46.4 46.4 0 0 1 1700 480A46.4 46.4 0 0 1 1780 480A46.4 46.4 0 0 1 1860 480A41.3 41.3 0 0 1 1860 551.2A41.3 41.3 0 0 1 1860 622.5A41.3 41.3 0 0 1 1860 693.8A41.3 41.3 0 0 1 1860 765A41.3 41.3 0 0 1 1860 836.2A41.3 41.3 0 0 1 1860 907.5A41.3 41.3 0 0 1 1860 978.8A41.3 41.3 0 0 1 1860 1050A46.4 46.4 0 0 1 1780 1050A46.4 46.4 0 0 1 1700 1050A46.4 46.4 0 0 1 1620 1050A41.3 41.3 0 0 1 1620 978.8A41.3 41.3 0 0 1 1620 907.5A41.3 41.3 0 0 1 1620 836.2A41.3 41.3 0 0 1 1620 765A41.3 41.3 0 0 1 1620 693.8A41.3 41.3 0 0 1 1620 622.5A41.3 41.3 0 0 1 1620 551.2A41.3 41.3 0 0 1 1620 480Z"/>
+    </svg>
+    <span class="hero-card__msg">
+      <span class="avatar" aria-hidden="true"><svg><use href="#i-mark"/></svg></span>
+      <span class="hero-card__text">Предложить место для&nbsp;чтения у&nbsp;окна?</span>
+    </span>
+  </a>
+
+  <a class="scroll-hint" href="#how"><span class="scroll-hint__line" aria-hidden="true"></span>Листайте</a>
+  <p class="hero__caption">Дом у&nbsp;воды · демонстрационный проект</p>
+</section>
+
+<!-- ============ 2. Как работает: материалы собираются в проект ============ -->
+<section class="story" id="how" data-tone="paper">
+  <div class="wrap story__head">
+    <p class="eyebrow">Как это работает</p>
+    <h2 class="display story__title">Сначала&nbsp;— ваш замысел.<br><em>Затем&nbsp;— новые возможности.</em></h2>
+    <p class="story__lead">Консультант начинает с&nbsp;того, что вы уже собрали: чертежей, фотографий участка, референсов и&nbsp;пожеланий заказчика. Каждое его предложение опирается на&nbsp;эти материалы.</p>
+  </div>
+
+  <div class="story__track">
+    <div class="story__stage">
+      <ol class="steps wrap" aria-label="Три шага работы">
+        <li class="steps__item is-active"><span class="steps__n">1</span><span class="steps__body"><b>Добавьте материалы<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></b><span>Чертежи в&nbsp;PDF, фото, референсы и&nbsp;заметки. Файлы разбираются на&nbsp;вашем компьютере.</span></span></li>
+        <li class="steps__item"><span class="steps__n">2</span><span class="steps__body"><b>Обсудите задачу<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></b><span>Консультант пересказывает, что понял, и&nbsp;показывает, на&nbsp;что опирается.</span></span></li>
+        <li class="steps__item"><span class="steps__n">3</span><span class="steps__body"><b>Развивайте решение</b><span>Идеи, наброски и&nbsp;визуализации с&nbsp;пометкой, что именно меняется.</span></span></li>
+      </ol>
+
+      <div class="board" aria-label="Материалы проекта «Дом у воды»">
+        <div class="board__frame" aria-hidden="true">
+          <div class="board__bar"><span><b>Дом у&nbsp;воды</b> · материалы проекта</span><span class="board__meta">5 файлов · обработано на&nbsp;этом компьютере</span></div>
+          <div class="board__divider"></div>
+        </div>
+        <svg class="board__links" aria-hidden="true"></svg>
+
+        <figure class="mat mat--plan" data-mat="plan">
+          <div class="sheet">
+            <svg class="plan plan--sheet" viewBox="-330 -340 2570 2000" aria-hidden="true">
+              <use href="#plan" x="-330" y="-340" width="2570" height="2000"/>
+              <path class="rev-cloud rev-cloud--story" d="M1640 500A24.4 24.4 0 0 1 1682 500A24.4 24.4 0 0 1 1724 500A24.4 24.4 0 0 1 1766 500A24.4 24.4 0 0 1 1808 500A24.4 24.4 0 0 1 1850 500A25.6 25.6 0 0 1 1850 544.2A25.6 25.6 0 0 1 1850 588.3A25.6 25.6 0 0 1 1850 632.5A25.6 25.6 0 0 1 1850 676.7A25.6 25.6 0 0 1 1850 720.8A25.6 25.6 0 0 1 1850 765A25.6 25.6 0 0 1 1850 809.2A25.6 25.6 0 0 1 1850 853.3A25.6 25.6 0 0 1 1850 897.5A25.6 25.6 0 0 1 1850 941.7A25.6 25.6 0 0 1 1850 985.8A25.6 25.6 0 0 1 1850 1030A24.4 24.4 0 0 1 1808 1030A24.4 24.4 0 0 1 1766 1030A24.4 24.4 0 0 1 1724 1030A24.4 24.4 0 0 1 1682 1030A24.4 24.4 0 0 1 1640 1030A25.6 25.6 0 0 1 1640 985.8A25.6 25.6 0 0 1 1640 941.7A25.6 25.6 0 0 1 1640 897.5A25.6 25.6 0 0 1 1640 853.3A25.6 25.6 0 0 1 1640 809.2A25.6 25.6 0 0 1 1640 765A25.6 25.6 0 0 1 1640 720.8A25.6 25.6 0 0 1 1640 676.7A25.6 25.6 0 0 1 1640 632.5A25.6 25.6 0 0 1 1640 588.3A25.6 25.6 0 0 1 1640 544.2A25.6 25.6 0 0 1 1640 500Z"/>
+            </svg>
+          </div>
+          <figcaption class="tag"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>План первого этажа.pdf</figcaption>
+        </figure>
+        <figure class="mat mat--photo mat--site" data-mat="site">
+          <img src="img/site.webp" width="1536" height="1024" loading="lazy" alt="Участок до строительства: скалистый берег озера с соснами">
+          <figcaption class="tag">Участок у&nbsp;воды.jpg</figcaption>
+        </figure>
+        <figure class="mat mat--photo mat--ref" data-mat="ref">
+          <img src="img/reference.webp" width="1024" height="1536" loading="lazy" alt="Референс: встроенная скамья у окна из дуба, льняные подушки, книги">
+          <figcaption class="tag">Референс интерьера.jpg</figcaption>
+        </figure>
+        <figure class="mat mat--photo mat--materials" data-mat="materials">
+          <img src="img/materials.webp" width="1024" height="1024" loading="lazy" alt="Образцы материалов: дуб, гранит, известняк, сланец, лён, медь">
+          <figcaption class="tag">Материалы и&nbsp;настроение</figcaption>
+        </figure>
+        <figure class="mat mat--note" data-mat="note">
+          <div class="note">
+            <p class="note__hand">Хотим место, где можно читать и&nbsp;видеть воду. Больше дерева, меньше глянца. Вечером&nbsp;— тёплый свет.</p>
+            <p class="note__sign">— Анна, заказчик</p>
+          </div>
+          <figcaption class="tag">Пожелания к&nbsp;гостиной</figcaption>
+        </figure>
+
+        <div class="consult" data-mat="consult">
+          <p class="consult__who"><span class="avatar" aria-hidden="true"><svg><use href="#i-mark"/></svg></span>ATELIER · консультант проекта</p>
+          <p class="consult__msg">Вижу гостиную с&nbsp;окнами к&nbsp;воде и&nbsp;референсы с&nbsp;натуральным деревом. Давайте исследуем, как организовать место для&nbsp;чтения.</p>
+          <ul class="consult__src" aria-label="На что опирается консультант">
+            <li class="cite">План первого этажа.pdf · стр.&nbsp;1</li>
+            <li class="cite">Референс интерьера.jpg</li>
+            <li class="cite">Пожелания к&nbsp;гостиной</li>
+          </ul>
+        </div>
+
+        <figure class="mat mat--photo mat--idea" data-mat="idea">
+          <img src="img/living-sketch.webp" width="1536" height="1024" loading="lazy" alt="Набросок: встроенная скамья из дуба в углу у панорамного окна">
+          <figcaption class="tag tag--idea">Идея · набросок места для&nbsp;чтения</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. Демо ============ -->
+<section class="demo" id="demo" data-tone="sea">
+  <div class="wrap demo__head">
+    <div>
+      <p class="eyebrow eyebrow--light">Демо</p>
+      <h2 class="display demo__title">Посмотрите, как рождается <em>решение</em></h2>
+    </div>
+    <div class="demo__aside">
+      <p class="demo__lead">Выберите вопрос&nbsp;— консультант покажет, на&nbsp;какие материалы опирается, и&nbsp;предложит изменение: на&nbsp;плане, в&nbsp;наброске и&nbsp;на&nbsp;визуализации.</p>
+      <div class="demo__controls">
+        <button class="btn btn--paper btn--sm" type="button" id="demo-autoplay" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Автопоказ</span></button>
+        <button class="btn btn--ghost btn--sm" type="button" id="demo-reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Сначала</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="app" id="app">
+      <div class="app__bar">
+        <p class="app__project"><svg class="icon" aria-hidden="true"><use href="#i-mark"/></svg><b>Дом у&nbsp;воды</b><span>/ Гостиная</span></p>
+        <div class="app__tabs" role="tablist" aria-label="Вид">
+          <button type="button" role="tab" id="tab-plan" aria-selected="true" aria-controls="view-plan" data-view="plan">План</button>
+          <button type="button" role="tab" id="tab-sketch" aria-selected="false" aria-controls="view-sketch" data-view="sketch" disabled>Набросок</button>
+          <button type="button" role="tab" id="tab-viz" aria-selected="false" aria-controls="view-viz" data-view="viz" disabled>Визуализация</button>
+        </div>
+        <p class="app__counts"><span>Решения <b id="count-decisions">1</b></span><span>Вопросы <b id="count-questions">1</b></span></p>
+      </div>
+
+      <div class="app__body">
+        <aside class="rail" aria-label="Материалы проекта">
+          <p class="rail__title">Материалы</p>
+          <ul class="rail__list">
+            <li class="src" data-src="plan">
+              <span class="src__thumb src__thumb--plan"><svg class="plan plan--mini plan--ink" viewBox="-60 -60 1920 1380" aria-hidden="true"><use href="#plan" x="-330" y="-340" width="2570" height="2000"/></svg></span>
+              <span class="src__text"><b>План первого этажа.pdf</b><small>PDF · 4 стр.</small></span>
+            </li>
+            <li class="src" data-src="site">
+              <span class="src__thumb"><img src="img/site-thumb.webp" width="160" height="107" loading="lazy" alt=""></span>
+              <span class="src__text"><b>Участок у&nbsp;воды.jpg</b><small>Фото</small></span>
+            </li>
+            <li class="src" data-src="ref">
+              <span class="src__thumb"><img src="img/reference-thumb.webp" width="107" height="160" loading="lazy" alt=""></span>
+              <span class="src__text"><b>Референс интерьера.jpg</b><small>Референс</small></span>
+            </li>
+            <li class="src" data-src="materials">
+              <span class="src__thumb"><img src="img/materials-thumb.webp" width="160" height="160" loading="lazy" alt=""></span>
+              <span class="src__text"><b>Материалы и&nbsp;настроение</b><small>Подборка</small></span>
+            </li>
+            <li class="src" data-src="note">
+              <span class="src__thumb src__thumb--note" aria-hidden="true">Аа</span>
+              <span class="src__text"><b>Пожелания к&nbsp;гостиной</b><small>Заметка заказчика</small></span>
+            </li>
+          </ul>
+          <p class="rail__title">Решения</p>
+          <ul class="rail__log" id="log-decisions">
+            <li>Фасад: лиственница и&nbsp;гранит<small>3 октября</small></li>
+          </ul>
+          <p class="rail__title">Открытые вопросы</p>
+          <ul class="rail__log" id="log-questions">
+            <li>Высота подоконника в&nbsp;гостиной<small>нет в&nbsp;чертежах</small></li>
+          </ul>
+        </aside>
+
+        <div class="canvas" id="canvas">
+          <div class="view view--plan is-active" id="view-plan" role="tabpanel" aria-labelledby="tab-plan">
+            <svg class="plan plan--demo" id="demo-plan" viewBox="-330 -340 2570 2000" role="img" aria-label="План первого этажа, масштаб 1:100">
+              <use href="#plan" x="-330" y="-340" width="2570" height="2000"/>
+              <g class="ov ov--nook">
+                <rect class="ov-bench" x="1700" y="540" width="60" height="420"/>
+                <line class="ov-bench-line" x1="1712" y1="546" x2="1712" y2="954"/>
+                <path class="ov-bench-line" d="M1700 680H1760M1700 820H1760"/>
+                <circle class="ov-lamp" cx="1744" cy="946" r="12"/>
+                <path class="rev-cloud rev-cloud--draw" pathLength="1" d="M1640 500A24.4 24.4 0 0 1 1682 500A24.4 24.4 0 0 1 1724 500A24.4 24.4 0 0 1 1766 500A24.4 24.4 0 0 1 1808 500A24.4 24.4 0 0 1 1850 500A25.6 25.6 0 0 1 1850 544.2A25.6 25.6 0 0 1 1850 588.3A25.6 25.6 0 0 1 1850 632.5A25.6 25.6 0 0 1 1850 676.7A25.6 25.6 0 0 1 1850 720.8A25.6 25.6 0 0 1 1850 765A25.6 25.6 0 0 1 1850 809.2A25.6 25.6 0 0 1 1850 853.3A25.6 25.6 0 0 1 1850 897.5A25.6 25.6 0 0 1 1850 941.7A25.6 25.6 0 0 1 1850 985.8A25.6 25.6 0 0 1 1850 1030A24.4 24.4 0 0 1 1808 1030A24.4 24.4 0 0 1 1766 1030A24.4 24.4 0 0 1 1724 1030A24.4 24.4 0 0 1 1682 1030A24.4 24.4 0 0 1 1640 1030A25.6 25.6 0 0 1 1640 985.8A25.6 25.6 0 0 1 1640 941.7A25.6 25.6 0 0 1 1640 897.5A25.6 25.6 0 0 1 1640 853.3A25.6 25.6 0 0 1 1640 809.2A25.6 25.6 0 0 1 1640 765A25.6 25.6 0 0 1 1640 720.8A25.6 25.6 0 0 1 1640 676.7A25.6 25.6 0 0 1 1640 632.5A25.6 25.6 0 0 1 1640 588.3A25.6 25.6 0 0 1 1640 544.2A25.6 25.6 0 0 1 1640 500Z"/>
+                <g class="ov-tag" transform="translate(1906 480)"><path d="M0 -34L30 18H-30Z"/><text y="11">1</text></g>
+                <line class="ov-leader" x1="1852" y1="540" x2="1900" y2="508"/>
+                <text class="ov-title" x="1950" y="472">Место для&#160;чтения</text>
+                <text class="ov-meta" x="1950" y="516">скамья 4200 × 600</text>
+                <text class="ov-meta" x="1950" y="554">книжные ниши, бра</text>
+              </g>
+              <g class="ov ov--why">
+                <path class="ov-ray" d="M1730 860L2120 1360M1730 860L1900 1420M1730 860L2200 1180"/>
+                <text class="ov-meta ov-meta--accent" x="1960" y="1250">вид на&#160;воду</text>
+                <line class="ov-dim" x1="1580" y1="690" x2="1580" y2="736"/><line class="ov-dim" x1="1700" y1="690" x2="1700" y2="736"/>
+                <line class="ov-dim" x1="1580" y1="720" x2="1700" y2="720"/>
+                <line class="ov-dimtick" x1="1568" y1="732" x2="1592" y2="708"/>
+                <line class="ov-dimtick" x1="1688" y1="732" x2="1712" y2="708"/>
+                <text class="ov-dimtext" x="1640" y="704">1200</text>
+                <text class="ov-meta ov-meta--accent" x="1950" y="700">остекление 5,4 + 4,4 м</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="view view--sketch" id="view-sketch" role="tabpanel" aria-labelledby="tab-sketch">
+            <figure class="frame">
+              <img src="img/living-sketch.webp" width="1536" height="1024" loading="lazy" alt="Набросок карандашом: встроенная скамья из дуба в углу у панорамного окна гостиной">
+              <span class="frame__label tag tag--idea">Идея · набросок</span>
+              <span class="marker" style="--x:22.3%;--y:49.5%">1</span>
+              <span class="marker" style="--x:18.3%;--y:60.4%">2</span>
+              <span class="marker" style="--x:27.8%;--y:34.7%">3</span>
+            </figure>
+          </div>
+
+          <div class="view view--viz" id="view-viz" role="tabpanel" aria-labelledby="tab-viz">
+            <figure class="frame compare" id="compare" style="--pos:50%">
+              <img class="compare__before" src="img/living-before.webp" width="1536" height="1024" loading="lazy" alt="Гостиная сейчас: пустой угол у панорамного окна">
+              <img class="compare__after" src="img/living-after.webp" width="1536" height="1024" loading="lazy" alt="Гостиная с местом для чтения: скамья из дуба у окна, подушки, книги, бра">
+              <span class="compare__line" aria-hidden="true"><span class="compare__knob"></span></span>
+              <span class="frame__label tag tag--idea">Идея · визуализация</span>
+              <span class="compare__tag compare__tag--after">С&nbsp;местом для&nbsp;чтения</span>
+              <span class="compare__tag compare__tag--before">Сейчас</span>
+              <span class="marker marker--after" style="--x:22.3%;--y:49.5%">1</span>
+              <span class="marker marker--after" style="--x:18.3%;--y:60.4%">2</span>
+              <span class="marker marker--after" style="--x:27.8%;--y:34.7%">3</span>
+              <label class="sr-only" for="compare-range">Сравнение: сдвиньте, чтобы увидеть гостиную до и после</label>
+              <input class="compare__range" id="compare-range" type="range" min="0" max="100" value="50">
+            </figure>
+          </div>
+
+          <div class="canvas__busy" id="canvas-busy" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div class="chat">
+          <div class="chat__log" id="chat-log" aria-live="polite">
+            <div class="msg msg--ai">
+              <p class="msg__who"><span class="avatar" aria-hidden="true"><svg><use href="#i-mark"/></svg></span>ATELIER</p>
+              <p>Вижу гостиную с&nbsp;окнами к&nbsp;воде и&nbsp;референсы с&nbsp;натуральным деревом. Давайте исследуем, как организовать место для&nbsp;чтения.</p>
+              <p class="msg__cites"><span class="cite" data-src="plan">План первого этажа.pdf · стр.&nbsp;1</span><span class="cite" data-src="ref">Референс интерьера.jpg</span></p>
+            </div>
+          </div>
+          <p class="chat__status" id="chat-status" aria-live="polite"></p>
+          <div class="chat__suggest" id="chat-suggest" aria-label="Вопросы консультанту">
+            <button class="chip" type="button" data-step="where">Где устроить место для&nbsp;чтения?</button>
+          </div>
+          <div class="chat__input" aria-hidden="true">
+            <span>В&nbsp;демо выберите вопрос выше</span>
+            <span class="chat__send"><svg><use href="#i-send"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. Возможности ============ -->
+<section class="features" id="features" data-tone="paper">
+  <div class="wrap">
+    <div class="features__head">
+      <p class="eyebrow">Возможности</p>
+      <h2 class="display">Знает материалы.<br>Предлагает идеи.<br><em>Помнит решения.</em></h2>
+      <p class="features__lead">ATELIER работает как соавтор, который прочитал весь проект: отвечает по&nbsp;существу, ссылается на&nbsp;источники и&nbsp;прямо говорит, чего в&nbsp;материалах нет.</p>
+    </div>
+    <ul class="features__grid">
+      <li class="feat">
+        <h3>Читает чертежи и&nbsp;фото</h3>
+        <p>PDF‑планы, сканы, фотографии и&nbsp;референсы. Текст на&nbsp;листах и&nbsp;сканах распознаётся, каждую страницу можно открыть и&nbsp;сверить.</p>
+        <p class="feat__ui"><span class="ui-file"><svg class="icon" aria-hidden="true"><use href="#i-doc"/></svg>План первого этажа.pdf<small>4 стр. · текст распознан</small></span></p>
+      </li>
+      <li class="feat">
+        <h3>Отвечает со&nbsp;ссылками</h3>
+        <p>Каждый факт&nbsp;— с&nbsp;документом и&nbsp;страницей. Если данных нет, консультант так и&nbsp;скажет, а&nbsp;не&nbsp;придумает.</p>
+        <p class="feat__ui"><span class="cite">План первого этажа.pdf · стр.&nbsp;1</span><span class="ui-muted">Бюджет: в&nbsp;материалах не&nbsp;указан</span></p>
+      </li>
+      <li class="feat">
+        <h3>Предлагает и&nbsp;объясняет</h3>
+        <p>Варианты с&nbsp;доводами: свет, вид, проходы, пожелания заказчика. Сразу видно, где сведения из&nbsp;документа, а&nbsp;где идея.</p>
+        <p class="feat__ui"><span class="ui-kind">Документ</span><span class="ui-kind">Пожелание</span><span class="ui-kind">Вывод</span><span class="ui-kind ui-kind--idea">Идея</span></p>
+      </li>
+      <li class="feat">
+        <h3>Рисует наброски и&nbsp;визуализации</h3>
+        <p>Эскиз или фотореалистичная картинка по&nbsp;вашей задаче. Это идея для&nbsp;обсуждения, и&nbsp;она хранится отдельно от&nbsp;документов проекта.</p>
+        <p class="feat__ui"><span class="ui-thumb"><img src="img/living-sketch-thumb.webp" width="160" height="107" loading="lazy" alt=""></span><span class="ui-thumb"><img src="img/living-after-thumb.webp" width="160" height="107" loading="lazy" alt=""></span><span class="tag tag--idea">Идея</span></p>
+      </li>
+      <li class="feat">
+        <h3>Ведёт журнал решений</h3>
+        <p>Решение записывается только после вашего подтверждения&nbsp;— с&nbsp;датой и&nbsp;основанием. Предложения консультанта решениями не&nbsp;становятся.</p>
+        <p class="feat__ui"><span class="ui-log"><b>Место для&nbsp;чтения у&nbsp;окна</b><small>подтвердил владелец · 12 октября</small></span></p>
+      </li>
+      <li class="feat">
+        <h3>Хранит файлы у&nbsp;вас</h3>
+        <p>Материалы разбираются на&nbsp;вашем компьютере, проекты не&nbsp;смешиваются. Консультант читает только те фрагменты, которые нужны для&nbsp;ответа.</p>
+        <p class="feat__ui"><span class="ui-muted ui-local">Обработано на&nbsp;этом компьютере</span></p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5. Пример проекта ============ -->
+<section class="case" id="case" data-tone="graphite">
+  <div class="wrap case__head">
+    <div>
+      <p class="eyebrow eyebrow--light">Пример проекта</p>
+      <h2 class="display case__title">Дом у&nbsp;<em>воды</em></h2>
+    </div>
+    <div class="case__about">
+      <p>Дом из&nbsp;камня и&nbsp;дерева на&nbsp;скалистом берегу озера. Архитектор загрузил план и&nbsp;фото участка, дизайнер&nbsp;— референсы и&nbsp;материалы, заказчик&nbsp;— пожелания к&nbsp;гостиной. Дальше проект развивался в&nbsp;разговоре с&nbsp;консультантом.</p>
+      <dl class="case__facts">
+        <div><dt>Материалы</dt><dd>План, фото участка, референс, подборка материалов, заметка заказчика</dd></div>
+        <div><dt>Задача</dt><dd>Место для&nbsp;чтения в&nbsp;гостиной</dd></div>
+        <div><dt>Итог</dt><dd>Набросок, визуализация, одно решение и&nbsp;один открытый вопрос</dd></div>
+      </dl>
+      <p class="case__note">Демонстрационный проект. Изображения созданы ИИ.</p>
+    </div>
+  </div>
+
+  <div class="case__track">
+    <div class="case__stage">
+      <figure class="film" id="film">
+        <img class="film__layer film__sketch" src="img/exterior-sketch.webp" width="1536" height="1024" loading="lazy" alt="Набросок дома у воды карандашом и акварелью">
+        <img class="film__layer film__render" src="img/hero.webp" width="1536" height="1024" loading="lazy" alt="Визуализация дома у воды днём">
+        <img class="film__layer film__dusk" src="img/dusk.webp" width="1536" height="1024" loading="lazy" alt="Дом у воды вечером: тёплый свет в окнах">
+        <span class="film__wipe" aria-hidden="true"></span>
+      </figure>
+      <ol class="film__steps wrap">
+        <li class="is-active"><span class="film__n">1</span><b>Набросок</b><span>по&nbsp;плану и&nbsp;фото участка</span></li>
+        <li><span class="film__n">2</span><b>Визуализация</b><span>камень, дерево и&nbsp;свет из&nbsp;подборки материалов</span></li>
+        <li><span class="film__n">3</span><b>Вечер</b><span>проверяем, как дом живёт после заката</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. Для кого ============ -->
+<section class="audience" data-tone="paper">
+  <div class="wrap">
+    <div class="audience__head">
+      <p class="eyebrow">Для кого</p>
+      <h2 class="display">Для архитекторов, дизайнеров и&nbsp;<em>их&nbsp;заказчиков</em></h2>
+    </div>
+    <ul class="audience__grid">
+      <li>
+        <h3>Архитекторам</h3>
+        <p>Все листы, версии и&nbsp;решения проекта в&nbsp;одном месте. Проверяйте идеи до&nbsp;того, как они попадут в&nbsp;чертёж.</p>
+      </li>
+      <li>
+        <h3>Дизайнерам интерьеров</h3>
+        <p>Референсы, материалы и&nbsp;пожелания&nbsp;— в&nbsp;одном разговоре. Наброски и&nbsp;визуализации помогают быстрее договориться.</p>
+      </li>
+      <li>
+        <h3>Заказчикам</h3>
+        <p>Спрашивайте о&nbsp;проекте простыми словами. Ответы приходят со&nbsp;ссылкой на&nbsp;план и&nbsp;страницу.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 7. Финал ============ -->
+<section class="final" data-tone="clear">
+  <img class="final__img" src="img/dusk.webp" width="1536" height="1024" loading="lazy" alt="">
+  <div class="final__shade" aria-hidden="true"></div>
+  <div class="wrap final__content">
+    <h2 class="display final__title">Начните с&nbsp;одного <em>чертежа</em></h2>
+    <p class="final__lead">Загрузите план&nbsp;— и&nbsp;обсудите с&nbsp;консультантом, каким может стать ваш проект.</p>
+    <div class="final__actions">
+      <a class="btn btn--paper" href="#demo">Открыть демо<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="link link--light" href="#top">Наверх<svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer" data-tone="sea">
+  <div class="wrap footer__inner">
+    <a class="logo" href="#top" aria-label="ATELIER — в начало">
+      <svg class="logo__mark" aria-hidden="true"><use href="#i-mark"/></svg>
+      <span class="logo__word">ATELIER</span>
+    </a>
+    <p class="footer__about">ИИ&#8209;консультант для архитектурных и&nbsp;интерьерных проектов.</p>
+    <nav class="footer__links" aria-label="Разделы">
+      <a href="#how">Как работает</a>
+      <a href="#features">Возможности</a>
+      <a href="#case">Пример проекта</a>
+      <a href="#demo">Демо</a>
+    </nav>
+    <p class="footer__small">«Дом у&nbsp;воды»&nbsp;— демонстрационный проект. Изображения на&nbsp;сайте созданы ИИ и&nbsp;показывают идеи, а&nbsp;не&nbsp;реальную постройку. © 2026 ATELIER</p>
+  </div>
+</footer>
+
+</body>
+</html>
